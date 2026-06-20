@@ -1,0 +1,1696 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.langyabang.com/ontology#"
+     xml:base="http://www.langyabang.com/ontology"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+
+    <owl:Ontology rdf:about="http://www.langyabang.com/ontology">
+        <rdfs:comment>《琅琊榜》知识图谱本体以海宴小说为数据源，围绕人物关系、夺嫡政治、情报网络三大叙事维度进行建模。本体共包含12个实体类（如人物、事件、阵营、地点等）、19种对象关系（如辅佐、敌对、导致、拥有情报手段等）和17种数据属性（如身份、结局、发生顺序等）。</rdfs:comment>
+    </owl:Ontology>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#辅佐">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>辅佐</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#敌对">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:label>敌对</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#属于">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:label>属于</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#位于">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Location"/>
+        <rdfs:label>位于</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#居住">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#府邸建筑"/>
+        <rdfs:label>居住</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#合作">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <rdfs:label>合作</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#参与">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Event"/>
+        <rdfs:label>参与</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#使用计策">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <rdfs:label>使用计策</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#持有">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <rdfs:label>持有</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#拥有技能">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Skill"/>
+        <rdfs:label>拥有技能</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#涉及">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:label>涉及</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#父子女">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>父子女</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#母子女">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>母子女</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#夫妻">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>夫妻</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#手足情">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>手足情</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#爱情">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>爱情</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#拥有情报手段">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#IntelligenceOrg"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#IntelMethod"/>
+        <rdfs:label>拥有情报手段</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#师徒">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>师徒</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.langyabang.com/ontology#导致">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Event"/>
+        <rdfs:range rdf:resource="http://www.langyabang.com/ontology#Event"/>
+        <rdfs:label>导致</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#别名">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>别名</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#身份">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>身份</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#所属阵营">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>所属阵营</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#情报角色">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>情报角色</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#结局">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>结局</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#简要描述">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>简要描述</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#战略价值">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Location"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>战略价值</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#政治立场">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>政治立场</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#活动区域">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#IntelligenceOrg"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>活动区域</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#负责人">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#IntelligenceOrg"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>负责人</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#参与方">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Event"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>参与方</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#情报来源">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Event"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>情报来源</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#结果">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Event"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>结果</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#用途">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>用途</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#情报价值">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>情报价值</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#发生顺序">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Event"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>发生顺序</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.langyabang.com/ontology#发生阶段">
+        <rdfs:domain rdf:resource="http://www.langyabang.com/ontology#Event"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>发生阶段</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#Person"><rdfs:label>人物</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#Faction"><rdfs:label>阵营</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#Event"><rdfs:label>事件</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#Location"><rdfs:label>地点</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#CourtDept"><rdfs:label>朝堂部门</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#IntelMethod"><rdfs:label>情报手段</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#IntelligenceOrg"><rdfs:label>情报组织</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#Item"><rdfs:label>物品</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#JianghuSect"><rdfs:label>江湖门派</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#Mystery"><rdfs:label>悬案谜团</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#Skill"><rdfs:label>技能</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#Strategy"><rdfs:label>谋略计策</rdfs:label></owl:Class>
+
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#皇室成员"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Person"/><rdfs:label>皇室成员</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#江湖人士"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Person"/><rdfs:label>江湖人士</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#谋士"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Person"/><rdfs:label>谋士</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#武将"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Person"/><rdfs:label>武将</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#朝堂文官"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Person"/><rdfs:label>朝堂文官</rdfs:label></owl:Class>
+
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#区域"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Location"/><rdfs:label>区域</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#皇家场地"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Location"/><rdfs:label>皇家场地</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#府邸建筑"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Location"/><rdfs:label>府邸建筑</rdfs:label></owl:Class>
+
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#夺嫡阵营"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Faction"/><rdfs:label>夺嫡阵营</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#情报势力"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Faction"/><rdfs:label>情报势力</rdfs:label></owl:Class>
+
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#冤案"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Event"/><rdfs:label>冤案</rdfs:label></owl:Class>
+    <owl:Class rdf:about="http://www.langyabang.com/ontology#政治斗争"><rdfs:subClassOf rdf:resource="http://www.langyabang.com/ontology#Event"/><rdfs:label>政治斗争</rdfs:label></owl:Class>
+
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#梅长苏">
+        <owl:sameAs rdf:resource="http://www.langyabang.com/ontology#林殊"/>
+        <owl:sameAs rdf:resource="http://www.langyabang.com/ontology#苏哲"/>
+        <owl:sameAs rdf:resource="http://www.langyabang.com/ontology#江左梅郎"/>
+        <owl:sameAs rdf:resource="http://www.langyabang.com/ontology#麒麟才子"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#禁军">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#CourtDept"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <简要描述>京师禁卫军，负责皇帝安全与京城防务，蒙挚任统领</简要描述>
+        <rdfs:label>禁军</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#巡防营">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#CourtDept"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <简要描述>京城巡防营，朝廷编制，负责城内治安巡逻，曾受谢玉控制</简要描述>
+        <rdfs:label>巡防营</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#黄门">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#CourtDept"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <简要描述>宫廷内侍机构，负责传达圣旨与宫廷事务</简要描述>
+        <rdfs:label>黄门</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#刑部">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#CourtDept"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <简要描述>刑部，负责司法审讯与案件审理</简要描述>
+        <rdfs:label>刑部</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#吏部">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#CourtDept"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <简要描述>吏部，负责官员选拔与考核</简要描述>
+        <rdfs:label>吏部</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#户部">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#CourtDept"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <简要描述>户部，负责国家财政与赋税</简要描述>
+        <rdfs:label>户部</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#悬镜司密探">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelMethod"/>
+        <简要描述>悬镜司直属密探体系，监控朝野，直报皇帝</简要描述>
+        <rdfs:label>悬镜司密探</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#青楼情报">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelMethod"/>
+        <简要描述>以青楼为掩护，利用风月场所收集达官贵人的私密情报</简要描述>
+        <rdfs:label>青楼情报</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#探子暗桩">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelMethod"/>
+        <简要描述>在各要害部门安插暗桩探子，长期潜伏收集情报</简要描述>
+        <rdfs:label>探子暗桩</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#密报系统">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelMethod"/>
+        <简要描述>建立多层密报系统，情报分级传递，确保信息安全</简要描述>
+        <rdfs:label>密报系统</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#琅琊阁情报">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelMethod"/>
+        <简要描述>借助琅琊阁的天下情报网络获取关键信息</简要描述>
+        <rdfs:label>琅琊阁情报</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#乐坊情报">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelMethod"/>
+        <简要描述>以乐坊为掩护，通过音律表演接触达官贵人获取情报</简要描述>
+        <rdfs:label>乐坊情报</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#火寒毒">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <情报价值>揭示林殊存活之谜的关键线索</情报价值>
+        <用途>改变容貌与体质的奇毒</用途>
+        <rdfs:label>火寒毒</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#火寒毒解药方">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <情报价值>琅琊阁核心机密之一</情报价值>
+        <用途>火寒毒的解毒药方</用途>
+        <rdfs:label>火寒毒解药方</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#冰续丹">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <用途>服后获三月体力，三月后必死</用途>
+        <rdfs:label>冰续丹</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#谢玉手书">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <情报价值>翻案的关键物证</情报价值>
+        <用途>谢玉亲笔书写的罪证供词</用途>
+        <rdfs:label>谢玉手书</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#金丝衣">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <用途>水火不侵、可防兵刃的护身宝衣</用途>
+        <rdfs:label>金丝衣</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#珍珠宝帘">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Item"/>
+        <情报价值>揭露太子党腐败的证据</情报价值>
+        <用途>行贿拉拢之用</用途>
+        <rdfs:label>珍珠宝帘</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#天泉剑法">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Skill"/>
+        <简要描述>天泉山庄祖传剑法，凌厉刚猛，以攻代守</简要描述>
+        <rdfs:label>天泉剑法</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#乾门心法">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Skill"/>
+        <简要描述>乾门内功心法，以柔克刚，善养生调理</简要描述>
+        <rdfs:label>乾门心法</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#东瀛秘忍术">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Skill"/>
+        <简要描述>源自东瀛的隐秘忍术，轻功卓绝，擅长暗杀刺探</简要描述>
+        <rdfs:label>东瀛秘忍术</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#阴阳双扇">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Skill"/>
+        <简要描述>秦般若的独门武技，双扇阴阳互化，攻守兼备</简要描述>
+        <rdfs:label>阴阳双扇</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#连环计">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <简要描述>连环计，一计套一计，环环相扣使对手防不胜防</简要描述>
+        <rdfs:label>连环计</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#借刀杀人">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <简要描述>借刀杀人，利用第三方势力除掉对手</简要描述>
+        <rdfs:label>借刀杀人</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#分而治之">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <简要描述>分而治之，分化敌方联盟使其各自为战</简要描述>
+        <rdfs:label>分而治之</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#激将法">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <简要描述>激将法，以言语刺激对手使其冲动失误</简要描述>
+        <rdfs:label>激将法</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#以逸待劳">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <简要描述>以逸待劳，以静制动，待敌疲弊而后出击</简要描述>
+        <rdfs:label>以逸待劳</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#反间计">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <简要描述>反间计，利用敌方间谍传递假情报，使敌方自相猜疑</简要描述>
+        <rdfs:label>反间计</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#苦肉计">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <简要描述>苦肉计，故意伤害自己以取信于敌，从而实施诈降</简要描述>
+        <rdfs:label>苦肉计</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#欲擒故纵">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Strategy"/>
+        <简要描述>欲擒故纵，故意放松对敌方的控制，使其放松警惕后再一举拿下</简要描述>
+        <rdfs:label>欲擒故纵</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#乾门">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#JianghuSect"/>
+        <拥有技能 rdf:resource="http://www.langyabang.com/ontology#乾门心法"/>
+        <简要描述>以乾门心法修行的隐世门派，善医术与内功</简要描述>
+        <rdfs:label>乾门</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#悬镜司">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelligenceOrg"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#CourtDept"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <拥有情报手段 rdf:resource="http://www.langyabang.com/ontology#悬镜司密探"/>
+        <活动区域>金陵及大梁各地</活动区域>
+        <简要描述>大梁朝廷直属的特务情报机构，直属于皇帝，负责监控朝野百官</简要描述>
+        <负责人>夏江</负责人>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <rdfs:label>悬镜司</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#红袖招">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelligenceOrg"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <拥有情报手段 rdf:resource="http://www.langyabang.com/ontology#青楼情报"/>
+        <活动区域>金陵</活动区域>
+        <简要描述>以青楼为掩护的情报网络，为誉王搜集朝野情报</简要描述>
+        <负责人>秦般若</负责人>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#滑族"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#誉王党"/>
+        <rdfs:label>红袖招</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#妙音坊">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#IntelligenceOrg"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <拥有情报手段 rdf:resource="http://www.langyabang.com/ontology#乐坊情报"/>
+        <活动区域>金陵</活动区域>
+        <简要描述>以乐坊为掩护的情报据点，江左盟在金陵的核心情报站，由十三先生主持，宫羽为骨干暗桩</简要描述>
+        <负责人>十三先生</负责人>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#江左盟"/>
+        <rdfs:label>妙音坊</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#赤焰军案真相">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Mystery"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#夏江"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <简要描述>赤焰军案背后的真相——谢玉与夏江联手构陷赤焰军谋反</简要描述>
+        <rdfs:label>赤焰军案真相</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#林殊存活之谜">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Mystery"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#火寒毒"/>
+        <简要描述>林殊如何在赤焰军案中存活并化身为梅长苏</简要描述>
+        <rdfs:label>林殊存活之谜</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#谢玉手书之谜">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Mystery"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#谢玉手书"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#莅阳长公主"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <简要描述>谢玉手书中记载的罪证内容及其对翻案的意义</简要描述>
+        <rdfs:label>谢玉手书之谜</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#萧景睿身世之谜">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Mystery"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#萧景睿"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#莅阳长公主"/>
+        <简要描述>萧景睿身世之谜——莅阳长公主与大楚质子宇文霖之子，出生时雷击混乱中与卓家之子无法分辨</简要描述>
+        <rdfs:label>萧景睿身世之谜</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#梅长苏真实身份">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Mystery"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#林燮"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <简要描述>梅长苏的真实身份即赤焰军少帅林殊</简要描述>
+        <rdfs:label>梅长苏真实身份</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#宸妃自尽之谜">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Mystery"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#宸妃"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <涉及 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <简要描述>宸妃在祁王被赐死当日自尽，丧子之痛与将门气节使她不愿苟活</简要描述>
+        <rdfs:label>宸妃自尽之谜</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#皇权">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <政治立场>皇权正统</政治立场>
+        <简要描述>大梁朝皇权正统，掌控国家最高权力</简要描述>
+        <rdfs:label>皇权</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#太子党">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#夺嫡阵营"/>
+        <政治立场>维护太子储君之位</政治立场>
+        <简要描述>太子萧景宣的政治势力集团</简要描述>
+        <rdfs:label>太子党</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#誉王党">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#夺嫡阵营"/>
+        <政治立场>争夺皇位继承权</政治立场>
+        <简要描述>誉王萧景桓的政治势力集团</简要描述>
+        <rdfs:label>誉王党</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#靖王党">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#夺嫡阵营"/>
+        <政治立场>申冤雪耻、匡扶正义</政治立场>
+        <简要描述>靖王萧景琰的政治势力，以翻案为宗旨</简要描述>
+        <rdfs:label>靖王党</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#江左盟">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#情报势力"/>
+        <政治立场>辅佐靖王、翻案雪冤</政治立场>
+        <活动区域>江左及金陵</活动区域>
+        <负责人>梅长苏</负责人>
+        <简要描述>江湖第一大帮，宗主梅长苏，势力遍布江左，内部有完整情报体系，是梅长苏的核心势力</简要描述>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#江左"/>
+        <拥有情报手段 rdf:resource="http://www.langyabang.com/ontology#探子暗桩"/>
+        <拥有情报手段 rdf:resource="http://www.langyabang.com/ontology#密报系统"/>
+        <rdfs:label>江左盟</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#琅琊阁">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#情报势力"/>
+        <政治立场>中立超然</政治立场>
+        <活动区域>琅琊山及天下各地</活动区域>
+        <负责人>蔺晨</负责人>
+        <简要描述>天下第一情报机构，以琅琊榜排名闻名天下，掌握天下情报，超然于朝堂纷争</简要描述>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#琅琊山"/>
+        <拥有情报手段 rdf:resource="http://www.langyabang.com/ontology#琅琊阁情报"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#火寒毒解药方"/>
+        <rdfs:label>琅琊阁</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#赤焰军旧部">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <政治立场>追求真相与平反</政治立场>
+        <简要描述>赤焰军幸存旧部，隐忍等待翻案之日</简要描述>
+        <rdfs:label>赤焰军旧部</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#赤焰军">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <政治立场>效忠朝廷、抵御外敌</政治立场>
+        <简要描述>大梁最强军队赤焰军，主帅林燮，七万将士在梅岭惨遭屠戮</简要描述>
+        <rdfs:label>赤焰军</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#悬镜司势力">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#情报势力"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <拥有情报手段 rdf:resource="http://www.langyabang.com/ontology#悬镜司密探"/>
+        <政治立场>效忠皇权、维护统治</政治立场>
+        <简要描述>悬镜司作为朝廷特殊机构形成的势力</简要描述>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <rdfs:label>悬镜司势力</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#天泉山庄">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <政治立场>依附宁国侯府</政治立场>
+        <简要描述>以天泉剑法闻名的武林世家，庄主卓鼎风，与宁国侯府联姻结盟</简要描述>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <拥有技能 rdf:resource="http://www.langyabang.com/ontology#天泉剑法"/>
+        <rdfs:label>天泉山庄</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#云南穆府">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <政治立场>忠于皇室、镇守南境</政治立场>
+        <简要描述>云南穆府世代镇守南境，拥有强大的军事力量</简要描述>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#云南"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <rdfs:label>云南穆府</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#滑族">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Faction"/>
+        <政治立场>复国复仇</政治立场>
+        <简要描述>滑族后裔，以秦般若为代表，暗中谋划复国，曾助誉王争嫡</简要描述>
+        <rdfs:label>滑族</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#金陵">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#区域"/>
+        <战略价值>大梁国都，政治中心</战略价值>
+        <简要描述>大梁国都，朝堂权力斗争的核心舞台</简要描述>
+        <rdfs:label>金陵</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#江左">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#区域"/>
+        <战略价值>江湖势力根据地</战略价值>
+        <简要描述>江左地区，江左盟的传统势力范围</简要描述>
+        <rdfs:label>江左</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#云南">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#区域"/>
+        <战略价值>南境军事重镇</战略价值>
+        <简要描述>云南穆府驻地，镇守大梁南境</简要描述>
+        <rdfs:label>云南</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#琅琊山">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#区域"/>
+        <战略价值>情报中心，世外隐地</战略价值>
+        <简要描述>琅琊阁所在之地，天下情报汇聚之处</简要描述>
+        <rdfs:label>琅琊山</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#九安山">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇家场地"/>
+        <战略价值>皇家猎场，军事要地</战略价值>
+        <简要描述>皇家猎场，誉王发动兵变之地</简要描述>
+        <rdfs:label>九安山</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#天牢">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇家场地"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <战略价值>关押重要犯人</战略价值>
+        <简要描述>天牢，关押朝廷重犯之地</简要描述>
+        <rdfs:label>天牢</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#东宫">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇家场地"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <战略价值>太子居所，储君象征</战略价值>
+        <简要描述>东宫，太子萧景宣的居所</简要描述>
+        <rdfs:label>东宫</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#宁国侯府">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#府邸建筑"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <简要描述>谢玉府邸</简要描述>
+        <rdfs:label>宁国侯府</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#誉王府">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#府邸建筑"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <简要描述>誉王萧景桓府邸</简要描述>
+        <rdfs:label>誉王府</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#靖王府">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#府邸建筑"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <简要描述>靖王萧景琰府邸</简要描述>
+        <rdfs:label>靖王府</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#雪庐">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#府邸建筑"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#宁国侯府"/>
+        <战略价值>梅长苏在金陵的居所之一</战略价值>
+        <简要描述>雪庐，梅长苏初到金陵时居住之处</简要描述>
+        <rdfs:label>雪庐</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#苏宅">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#府邸建筑"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <战略价值>梅长苏的核心据点</战略价值>
+        <简要描述>苏宅，梅长苏在金陵的居所，谋划全局的指挥中心</简要描述>
+        <rdfs:label>苏宅</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#赤焰军案">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#冤案"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>赤焰军,梁帝,谢玉,夏江,祁王</参与方>
+        <结果>赤焰军覆灭，祁王赐死，林燮身亡</结果>
+        <情报来源>谢玉手书,夏江供述</情报来源>
+        <发生顺序>0</发生顺序>
+        <发生阶段>赤焰旧案（主线十二年前）</发生阶段>
+        <导致 rdf:resource="http://www.langyabang.com/ontology#祁王逆案"/>
+        <rdfs:label>赤焰军案</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#祁王逆案">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#冤案"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>祁王,梁帝,林燮,赤焰军</参与方>
+        <结果>祁王被赐死，牵连赤焰军</结果>
+        <情报来源>朝廷档案</情报来源>
+        <发生顺序>0</发生顺序>
+        <发生阶段>赤焰旧案（主线十二年前）</发生阶段>
+        <rdfs:label>祁王逆案</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#霓凰择婿">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>霓凰,梅长苏,太子,誉王,梁帝</参与方>
+        <情报来源>琅琊阁情报,梅长苏暗线</情报来源>
+        <结果>梅长苏挫败各方图谋，保护霓凰</结果>
+        <发生顺序>1</发生顺序>
+        <发生阶段>入京布局期</发生阶段>
+        <rdfs:label>霓凰择婿</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#侵地案">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>谢玉,梅长苏,景睿,卓鼎风,夏冬</参与方>
+        <情报来源>梅长苏情报网</情报来源>
+        <结果>侵地案告破，揭露谢玉阴谋</结果>
+        <发生顺序>2</发生顺序>
+        <发生阶段>入京布局期</发生阶段>
+        <rdfs:label>侵地案</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#兰园藏尸案">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <结果>户部尚书楼之敬下台</结果>
+        <发生顺序>3</发生顺序>
+        <发生阶段>入京布局期</发生阶段>
+        <rdfs:label>兰园藏尸案</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#私炮坊爆炸案">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>太子,越贵妃,梅长苏</参与方>
+        <情报来源>梅长苏暗线,巡防营</情报来源>
+        <结果>私炮坊被查封，太子势力受损</结果>
+        <发生顺序>4</发生顺序>
+        <发生阶段>瓦解两党期</发生阶段>
+        <导致 rdf:resource="http://www.langyabang.com/ontology#太子被废"/>
+        <rdfs:label>私炮坊爆炸案</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#谢玉倒台">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#宁国侯府"/>
+        <结果>谢玉势力覆灭，宁国侯府被查抄</结果>
+        <发生顺序>5</发生顺序>
+        <发生阶段>瓦解两党期</发生阶段>
+        <导致 rdf:resource="http://www.langyabang.com/ontology#太子被废"/>
+        <rdfs:label>谢玉倒台</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#太子被废">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>太子,梁帝,梅长苏,越贵妃</参与方>
+        <情报来源>梅长苏布局</情报来源>
+        <结果>太子被废为献王</结果>
+        <发生顺序>6</发生顺序>
+        <发生阶段>瓦解两党期</发生阶段>
+        <rdfs:label>太子被废</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#劫夺卫峥">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#天牢"/>
+        <参与方>梅长苏,夏江,卫峥,蒙挚</参与方>
+        <情报来源>梅长苏密谋,暗桩情报</情报来源>
+        <结果>成功劫出卫峥，悬镜司信誉崩塌</结果>
+        <发生顺序>7</发生顺序>
+        <发生阶段>覆灭悬镜司期</发生阶段>
+        <导致 rdf:resource="http://www.langyabang.com/ontology#悬镜司被查封"/>
+        <rdfs:label>劫夺卫峥</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#悬镜司被查封">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>夏江,梅长苏,靖王,梁帝</参与方>
+        <情报来源>梅长苏谋略,夏冬反水</情报来源>
+        <结果>悬镜司被查封，夏江下狱</结果>
+        <发生顺序>8</发生顺序>
+        <发生阶段>覆灭悬镜司期</发生阶段>
+        <导致 rdf:resource="http://www.langyabang.com/ontology#誉王被贬"/>
+        <rdfs:label>悬镜司被查封</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#誉王被贬">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>誉王,梁帝,梅长苏,秦般若</参与方>
+        <情报来源>梅长苏谋略,红袖招情报</情报来源>
+        <结果>誉王势力瓦解，被囚入狱</结果>
+        <发生顺序>9</发生顺序>
+        <发生阶段>誉王覆灭期</发生阶段>
+        <导致 rdf:resource="http://www.langyabang.com/ontology#誉王谋反"/>
+        <rdfs:label>誉王被贬</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#九安山之围">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#九安山"/>
+        <参与方>誉王,靖王,梅长苏,蒙挚,梁帝</参与方>
+        <情报来源>梅长苏预警,蒙挚内应</情报来源>
+        <结果>誉王兵变失败，靖王平叛有功</结果>
+        <发生顺序>10</发生顺序>
+        <发生阶段>誉王覆灭期</发生阶段>
+        <导致 rdf:resource="http://www.langyabang.com/ontology#靖王立为太子"/>
+        <rdfs:label>九安山之围</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#誉王谋反">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#九安山"/>
+        <结果>誉王兵败被擒，梁帝下诏赐死</结果>
+        <发生顺序>10</发生顺序>
+        <发生阶段>誉王覆灭期</发生阶段>
+        <rdfs:label>誉王谋反</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#靖王立为太子">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <参与方>靖王,梁帝,梅长苏,静妃</参与方>
+        <情报来源>梅长苏全局谋略</情报来源>
+        <结果>靖王被立为太子，大局已定</结果>
+        <发生顺序>11</发生顺序>
+        <发生阶段>终局翻案期</发生阶段>
+        <导致 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>靖王立为太子</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#金殿呈冤">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#政治斗争"/>
+        <位于 rdf:resource="http://www.langyabang.com/ontology#金陵"/>
+        <结果>梁帝被迫同意重审赤焰军案</结果>
+        <发生顺序>12</发生顺序>
+        <发生阶段>终局翻案期</发生阶段>
+        <rdfs:label>金殿呈冤</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#梅长苏">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#江湖人士"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#谋士"/>
+        <别名>苏哲</别名>
+        <别名>林殊</别名>
+        <别名>江左梅郎</别名>
+        <别名>麒麟才子</别名>
+        <身份>谋士/江左盟宗主</身份>
+        <所属阵营>江左盟</所属阵营>
+        <情报角色>核心情报人</情报角色>
+        <结局>服冰续丹出征，三月后殉国</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#江左盟"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#蔺晨"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#蒙挚"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#聂锋"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#聂铎"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#连环计"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#借刀杀人"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#分而治之"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#激将法"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#反间计"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#苦肉计"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#欲擒故纵"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#火寒毒"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#冰续丹"/>
+        <居住 rdf:resource="http://www.langyabang.com/ontology#雪庐"/>
+        <居住 rdf:resource="http://www.langyabang.com/ontology#苏宅"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#夏江"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#秦般若"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#悬镜司势力"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#霓凰择婿"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#侵地案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#兰园藏尸案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#私炮坊爆炸案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#太子被废"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#悬镜司被查封"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#九安山之围"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#靖王立为太子"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>梅长苏</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#林殊">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#林燮"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#晋阳长公主"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <rdfs:label>林殊</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#苏哲">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>苏哲</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#江左梅郎">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>江左梅郎</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#麒麟才子">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdfs:label>麒麟才子</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#萧景琰">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>靖王</别名>
+        <身份>靖王/太子</身份>
+        <所属阵营>靖王党</所属阵营>
+        <结局>登基为帝</结局>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#以逸待劳"/>
+        <居住 rdf:resource="http://www.langyabang.com/ontology#靖王府"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#靖王党"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景宣"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景桓"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#夏江"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#祁王"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#静妃"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#霓凰择婿"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#侵地案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#悬镜司被查封"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#九安山之围"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#誉王谋反"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#靖王立为太子"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <合作 rdf:resource="http://www.langyabang.com/ontology#霓凰郡主"/>
+        <合作 rdf:resource="http://www.langyabang.com/ontology#言侯"/>
+        <rdfs:label>萧景琰</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#霓凰郡主">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <身份>郡主/云南穆府掌权人</身份>
+        <所属阵营>云南穆府</所属阵营>
+        <情报角色>盟友情报源</情报角色>
+        <结局>与聂铎相恋，梅长苏遗书中成全二人婚事</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#云南穆府"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#穆青"/>
+        <合作 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#霓凰择婿"/>
+        <rdfs:label>霓凰郡主</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#蒙挚">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#武将"/>
+        <别名>蒙大统领</别名>
+        <身份>禁军统领</身份>
+        <所属阵营>靖王党</所属阵营>
+        <情报角色>内应</情报角色>
+        <结局>随梅长苏出征北境</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#禁军"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#靖王党"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#太子被废"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#九安山之围"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#誉王谋反"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#靖王立为太子"/>
+        <rdfs:label>蒙挚</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#萧景宣">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>太子</别名>
+        <身份>太子</身份>
+        <所属阵营>太子党</所属阵营>
+        <结局>被废为献王，谪居献州</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#太子党"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#越贵妃"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景桓"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <居住 rdf:resource="http://www.langyabang.com/ontology#东宫"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#霓凰择婿"/>
+        <rdfs:label>萧景宣</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#萧景桓">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>誉王</别名>
+        <身份>誉王</身份>
+        <所属阵营>誉王党</所属阵营>
+        <结局>赐死</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#誉王党"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#言皇后"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#借刀杀人"/>
+        <居住 rdf:resource="http://www.langyabang.com/ontology#誉王府"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景宣"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#霓凰择婿"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#九安山之围"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#誉王被贬"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#誉王谋反"/>
+        <rdfs:label>萧景桓</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#梁帝">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>皇帝</别名>
+        <身份>大梁皇帝</身份>
+        <所属阵营>皇权</所属阵营>
+        <情报角色>最高决策者</情报角色>
+        <结局>中风瘫痪后驾崩</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#言皇后"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#静妃"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#越贵妃"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#宸妃"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#萧景宣"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#萧景桓"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#祁王"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#景宁公主"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#纪王爷"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#晋阳长公主"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#莅阳长公主"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#祁王"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#赤焰军旧部"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#霓凰择婿"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#太子被废"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#悬镜司被查封"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#九安山之围"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#靖王立为太子"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>梁帝</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#祁王">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>祁王</别名>
+        <身份>祁王</身份>
+        <所属阵营>皇权</所属阵营>
+        <结局>死于赤焰军案</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#宸妃"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#庭生"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#林燮"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <rdfs:label>祁王</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#静妃">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>静妃</别名>
+        <身份>妃嫔/靖王之母</身份>
+        <所属阵营>靖王党</所属阵营>
+        <情报角色>宫中内应</情报角色>
+        <结局>尊为太后</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#靖王党"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#九安山之围"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#靖王立为太子"/>
+        <rdfs:label>静妃</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#言皇后">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>言皇后</别名>
+        <身份>皇后</身份>
+        <所属阵营>誉王党</所属阵营>
+        <结局>废后</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#誉王党"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#萧景桓"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#景宁公主"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#言侯"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景桓"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#静妃"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#越贵妃"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#太子被废"/>
+        <rdfs:label>言皇后</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#越贵妃">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>越贵妃</别名>
+        <身份>贵妃</身份>
+        <所属阵营>太子党</所属阵营>
+        <结局>狂疾疯癫</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#太子党"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#萧景宣"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景宣"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#珍珠宝帘"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#静妃"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#言皇后"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景桓"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#私炮坊爆炸案"/>
+        <rdfs:label>越贵妃</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#宸妃">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>林乐瑶</别名>
+        <身份>梁帝妃嫔、林府出身、祁王亲生母亲</身份>
+        <所属阵营>皇权</所属阵营>
+        <结局>宫中自尽</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#祁王"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#林燮"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <rdfs:label>宸妃</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#莅阳长公主">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>莅阳长公主</别名>
+        <身份>长公主</身份>
+        <所属阵营>皇权</所属阵营>
+        <结局>金殿呈冤时首告有功</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#萧景睿"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#谢弼"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#谢绮"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#晋阳长公主"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#谢玉手书"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>莅阳长公主</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#晋阳长公主">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <身份>梁帝之妹/长公主</身份>
+        <所属阵营>皇权</所属阵营>
+        <结局>自刎于朝阳殿前</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#林燮"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#林殊"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#莅阳长公主"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <rdfs:label>晋阳长公主</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#纪王爷">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <别名>纪王</别名>
+        <身份>大梁闲散宗室王爷</身份>
+        <所属阵营>皇权</所属阵营>
+        <情报角色>靖王朝堂中立盟友</情报角色>
+        <结局>善终</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#悬镜司被查封"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>纪王爷</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#景宁公主">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#皇室成员"/>
+        <身份>梁帝之女，称言皇后为母后</身份>
+        <所属阵营>皇权</所属阵营>
+        <结局>被许配和亲大楚，因国丧延期</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#言皇后"/>
+        <rdfs:label>景宁公主</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#蔺晨">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#江湖人士"/>
+        <别名>蔺少阁主</别名>
+        <身份>琅琊阁少阁主</身份>
+        <所属阵营>琅琊阁</所属阵营>
+        <情报角色>琅琊阁情报人</情报角色>
+        <结局>明知冰续丹之约仍报名从军</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#琅琊阁"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#火寒毒解药方"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <rdfs:label>蔺晨</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#飞流">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#江湖人士"/>
+        <别名>飞流</别名>
+        <身份>梅长苏贴身护卫</身份>
+        <所属阵营>江左盟</所属阵营>
+        <结局>梅长苏出征后由蔺晨照顾</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#江左盟"/>
+        <拥有技能 rdf:resource="http://www.langyabang.com/ontology#东瀛秘忍术"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <rdfs:label>飞流</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#卓鼎风">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#江湖人士"/>
+        <别名>卓庄主</别名>
+        <身份>天泉山庄庄主</身份>
+        <所属阵营>天泉山庄</所属阵营>
+        <结局>自残废武功，势力瓦解</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#天泉山庄"/>
+        <拥有技能 rdf:resource="http://www.langyabang.com/ontology#天泉剑法"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#卓青遥"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#侵地案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <rdfs:label>卓鼎风</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#卓青遥">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#江湖人士"/>
+        <别名>卓青遥</别名>
+        <身份>天泉山庄少庄主</身份>
+        <所属阵营>天泉山庄</所属阵营>
+        <结局>丧妻后携幼子离去</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#天泉山庄"/>
+        <拥有技能 rdf:resource="http://www.langyabang.com/ontology#天泉剑法"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#谢绮"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#卓鼎风"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <rdfs:label>卓青遥</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#童路">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#江湖人士"/>
+        <身份>江左盟暗桩</身份>
+        <所属阵营>江左盟</所属阵营>
+        <情报角色>情报传递者</情报角色>
+        <结局>被胁迫叛盟后逃回报信</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#江左盟"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#秦般若"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <rdfs:label>童路</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#十三先生">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#江湖人士"/>
+        <身份>江左盟妙音坊主</身份>
+        <所属阵营>江左盟</所属阵营>
+        <情报角色>情报分析者</情报角色>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#江左盟"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#妙音坊"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <rdfs:label>十三先生</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#宫羽">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#江湖人士"/>
+        <身份>妙音坊乐师/江左盟暗桩</身份>
+        <所属阵营>江左盟</所属阵营>
+        <情报角色>情报传递者</情报角色>
+        <结局>随梅长苏出征北境，此后原文未交代</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#江左盟"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#妙音坊"/>
+        <爱情 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <rdfs:label>宫羽</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#秦般若">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#谋士"/>
+        <别名>秦般若</别名>
+        <身份>誉王谋士/红袖招掌管</身份>
+        <所属阵营>誉王党</所属阵营>
+        <情报角色>红袖招情报头子</情报角色>
+        <结局>滑族复国失败，下落不明</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#誉王党"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#滑族"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#红袖招"/>
+        <拥有技能 rdf:resource="http://www.langyabang.com/ontology#阴阳双扇"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景桓"/>
+        <师徒 rdf:resource="http://www.langyabang.com/ontology#璇玑公主"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#誉王被贬"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#誉王谋反"/>
+        <rdfs:label>秦般若</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#言侯">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#朝堂文官"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#谋士"/>
+        <别名>言阙,言侯</别名>
+        <身份>国舅/侯爷</身份>
+        <所属阵营>皇权</所属阵营>
+        <结局>金殿廷辩中任主审官，为赤焰案昭雪出力</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#言皇后"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#言豫津"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <合作 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>言侯</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#璇玑公主">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#谋士"/>
+        <别名>滑族末代公主</别名>
+        <身份>滑族掌政公主、夏江情人、秦般若之师</身份>
+        <所属阵营>滑族</所属阵营>
+        <结局>七年前病死</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#滑族"/>
+        <爱情 rdf:resource="http://www.langyabang.com/ontology#夏江"/>
+        <师徒 rdf:resource="http://www.langyabang.com/ontology#秦般若"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <rdfs:label>璇玑公主</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#林燮">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#武将"/>
+        <别名>林燮</别名>
+        <身份>赤焰军主帅</身份>
+        <所属阵营>赤焰军旧部</所属阵营>
+        <结局>死于赤焰军案</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#赤焰军旧部"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#晋阳长公主"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#林殊"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#宸妃"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#祁王"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <rdfs:label>林燮</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#聂锋">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#武将"/>
+        <别名>聂锋</别名>
+        <身份>赤焰军前锋大将</身份>
+        <所属阵营>赤焰军旧部</所属阵营>
+        <结局>获救团聚</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#赤焰军旧部"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#夏冬"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <rdfs:label>聂锋</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#沈追">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#朝堂文官"/>
+        <身份>户部尚书</身份>
+        <所属阵营>靖王党</所属阵营>
+        <结局>被推任户部尚书，成为靖王朝堂中坚力量</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#户部"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#靖王党"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#私炮坊爆炸案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>沈追</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#蔡荃">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#朝堂文官"/>
+        <身份>刑部尚书</身份>
+        <所属阵营>靖王党</所属阵营>
+        <结局>由刑部左丞正式升任刑部尚书，秉公执法为朝堂清流重臣</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#刑部"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#靖王党"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#私炮坊爆炸案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>蔡荃</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#谢玉">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>谢侯爷</别名>
+        <身份>宁国侯</身份>
+        <所属阵营>太子党</所属阵营>
+        <情报角色>对手方情报源</情报角色>
+        <结局>流放致死</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#太子党"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景宣"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#莅阳长公主"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#萧景睿"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#谢弼"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#谢绮"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#借刀杀人"/>
+        <居住 rdf:resource="http://www.langyabang.com/ontology#宁国侯府"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#谢玉手书"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景睿"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#侵地案"/>
+        <rdfs:label>谢玉</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#夏江">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>夏首尊</别名>
+        <身份>悬镜司首尊</身份>
+        <所属阵营>悬镜司势力</所属阵营>
+        <情报角色>情报头子</情报角色>
+        <结局>被判大逆死罪</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#悬镜司"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#悬镜司势力"/>
+        <爱情 rdf:resource="http://www.langyabang.com/ontology#璇玑公主"/>
+        <使用计策 rdf:resource="http://www.langyabang.com/ontology#反间计"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <师徒 rdf:resource="http://www.langyabang.com/ontology#夏冬"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#萧景琰"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#赤焰军旧部"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#赤焰军案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <rdfs:label>夏江</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#夏冬">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>夏冬</别名>
+        <身份>悬镜司掌史</身份>
+        <所属阵营>悬镜司势力</所属阵营>
+        <情报角色>悬镜司密探</情报角色>
+        <结局>反水出庭指认夏江，与聂锋团聚陪伴其治毒</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#悬镜司"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#悬镜司势力"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#聂锋"/>
+        <师徒 rdf:resource="http://www.langyabang.com/ontology#夏江"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#侵地案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#悬镜司被查封"/>
+        <rdfs:label>夏冬</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#萧景睿">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>景睿</别名>
+        <身份>侯门公子/谢卓两家之子</身份>
+        <所属阵营>皇权/天泉山庄</所属阵营>
+        <结局>获特旨可选择入朝或游历江湖，始终不参与夺嫡</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#天泉山庄"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <拥有技能 rdf:resource="http://www.langyabang.com/ontology#天泉剑法"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#莅阳长公主"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#言豫津"/>
+        <师徒 rdf:resource="http://www.langyabang.com/ontology#卓鼎风"/>
+        <敌对 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#金丝衣"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#侵地案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#兰园藏尸案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#金殿呈冤"/>
+        <rdfs:label>萧景睿</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#言豫津">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>豫津</别名>
+        <身份>侯门公子</身份>
+        <所属阵营>皇权</所属阵营>
+        <结局>随军出征北境获军功，因身世之故辞赏未受</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#乾门"/>
+        <拥有技能 rdf:resource="http://www.langyabang.com/ontology#乾门心法"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#言侯"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#萧景睿"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#霓凰择婿"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#侵地案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#兰园藏尸案"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#谢玉倒台"/>
+        <rdfs:label>言豫津</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#聂铎">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>聂铎</别名>
+        <身份>赤焰军旧部</身份>
+        <所属阵营>赤焰军旧部</所属阵营>
+        <情报角色>暗线联络人</情报角色>
+        <结局>与霓凰郡主相恋，梅长苏遗书中成全二人婚事</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#赤焰军旧部"/>
+        <爱情 rdf:resource="http://www.langyabang.com/ontology#霓凰郡主"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <rdfs:label>聂铎</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#卫峥">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>卫峥</别名>
+        <身份>赤焰军旧部</身份>
+        <所属阵营>赤焰军旧部</所属阵营>
+        <结局>赤焰案昭雪后作为人证出庭，获救后隐居</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#赤焰军旧部"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <参与 rdf:resource="http://www.langyabang.com/ontology#劫夺卫峥"/>
+        <rdfs:label>卫峥</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#谢弼">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>谢弼</别名>
+        <身份>宁国侯府公子</身份>
+        <所属阵营>誉王党</所属阵营>
+        <结局>家业败落，兄弟离散</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#誉王党"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#莅阳长公主"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#萧景桓"/>
+        <rdfs:label>谢弼</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#谢绮">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>谢绮</别名>
+        <身份>谢玉之女</身份>
+        <所属阵营>天泉山庄</所属阵营>
+        <结局>难产身亡</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#天泉山庄"/>
+        <夫妻 rdf:resource="http://www.langyabang.com/ontology#卓青遥"/>
+        <母子女 rdf:resource="http://www.langyabang.com/ontology#莅阳长公主"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#谢玉"/>
+        <rdfs:label>谢绮</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#庭生">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>庭生</别名>
+        <身份>祁王遗腹子</身份>
+        <所属阵营>靖王党</所属阵营>
+        <结局>萧景琰宠爱有加，可出入宫禁，尾声中与高湛守在一处</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#靖王党"/>
+        <父子女 rdf:resource="http://www.langyabang.com/ontology#祁王"/>
+        <师徒 rdf:resource="http://www.langyabang.com/ontology#梅长苏"/>
+        <持有 rdf:resource="http://www.langyabang.com/ontology#金丝衣"/>
+        <rdfs:label>庭生</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#穆青">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>穆青</别名>
+        <身份>云南穆府小王爷</身份>
+        <所属阵营>云南穆府</所属阵营>
+        <结局>成年后接手南境军权，霓凰出嫁后独立镇守南境</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#云南穆府"/>
+        <手足情 rdf:resource="http://www.langyabang.com/ontology#霓凰郡主"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#霓凰郡主"/>
+        <rdfs:label>穆青</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.langyabang.com/ontology#高湛">
+        <rdf:type rdf:resource="http://www.langyabang.com/ontology#Person"/>
+        <别名>高公公</别名>
+        <身份>内侍总管</身份>
+        <所属阵营>皇权</所属阵营>
+        <结局>在靖王即位后继续侍奉，为宫廷隐势力</结局>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#皇权"/>
+        <属于 rdf:resource="http://www.langyabang.com/ontology#黄门"/>
+        <辅佐 rdf:resource="http://www.langyabang.com/ontology#梁帝"/>
+        <rdfs:label>高湛</rdfs:label>
+    </owl:NamedIndividual>
+
+</rdf:RDF>
